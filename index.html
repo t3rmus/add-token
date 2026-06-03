@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add USDT</title>
+  <style>
+    body { font-family: Arial; display: flex; flex-direction: column;
+           justify-content: center; align-items: center; 
+           height: 100vh; background: #1a1a2e; color: white; }
+    button { background: #627eea; color: white; border: none;
+             padding: 20px 40px; font-size: 20px; 
+             border-radius: 12px; cursor: pointer; margin-top: 20px; }
+    button:hover { background: #4f63bb; }
+  </style>
+</head>
+<body>
+  <h2>Add USDT Token to MetaMask</h2>
+  <button onclick="addToken()">Click to Add + Logo</button>
+  <p id="msg"></p>
+  <script>
+    async function addToken() {
+      try {
+        await ethereum.request({
+          method: 'wallet_watchAsset',
+          params: {
+            type: 'ERC20',
+            options: {
+              address: '0x60ab4D052A6358Ab276dB4dC599097001818723d',
+              symbol: 'USDT',
+              decimals: 18,
+              image: 'https://i.imgur.com/I7qH5XA.png',
+            },
+          },
+        });
+        document.getElementById('msg').innerText = 'Token added successfully!';
+      } catch(e) {
+        document.getElementById('msg').innerText = 'Error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
